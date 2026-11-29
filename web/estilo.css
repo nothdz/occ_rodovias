@@ -1,175 +1,145 @@
 :root {
-  --fundo: #0f1318;
-  --topo: #181e26;
-  --cartao: #171c24;
-  --item: #10141a;
-  --borda: #2a3341;
-  --texto: #f1f5f9;
-  --suave: #94a3b8;
-  --acidente: #ef4444;
-  --obras: #f97316;
+  --fundo: #151515;
+  --superficie: #1c1c1c;
+  --linha: #2e2e2e;
+  --texto: #e8e6e1;
+  --suave: #8a8780;
+  --acidente: #e5484d;
+  --obras: #e8a23a;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   background: var(--fundo);
   color: var(--texto);
+  line-height: 1.5;
 }
 
-/* ---------- topo ---------- */
+
 .topo {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  padding: 14px 20px;
-  background: var(--topo);
-  border-bottom: 1px solid var(--borda);
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--linha);
 }
-.topo h1 { margin: 0; font-size: 17px; }
+.topo h1 { margin: 0; font-size: 16px; font-weight: 600; }
 .meta { font-size: 12px; color: var(--suave); }
 
-/* ---------- seções ---------- */
+
 main {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 20px;
+  gap: 32px;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 .secao h2 {
-  margin: 0 0 10px;
-  font-size: 16px;
+  margin: 0 0 12px;
+  padding-left: 10px;
+  border-left: 3px solid var(--linha);
+  font-size: 15px;
+  font-weight: 600;
 }
+.secao-acidentes h2 { border-left-color: var(--acidente); }
+.secao-atencao h2   { border-left-color: var(--obras); }
 .contagem {
   font-size: 13px;
   font-weight: normal;
   color: var(--suave);
 }
 
-/* caixa grande que guarda os cartões */
 .caixa {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;   /* cada cartão tem a altura do próprio conteúdo */
-  gap: 16px;
-  padding: 16px;
-  min-height: 90px;
-  border: 1px solid var(--borda);
-  border-radius: 10px;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 60px;
 }
-.secao-acidentes .caixa { border-color: rgba(239, 68, 68, 0.55); }
-.secao-atencao .caixa   { border-color: rgba(249, 115, 22, 0.35); }
 
 .vazio {
   width: 100%;
   align-self: center;
-  text-align: center;
   color: var(--suave);
   font-size: 14px;
 }
 
-/* ---------- cartão de rodovia ---------- */
 .cartao {
   flex: 0 1 340px;
   min-width: 260px;
   max-width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px;
-  background: var(--cartao);
-  border: 1px solid var(--borda);
-  border-radius: 10px;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 4px;
 }
-.cartao.acidente {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: var(--acidente);
-}
-.cartao.obras {
-  background: rgba(249, 115, 22, 0.12);
-  border-color: var(--obras);
-}
+.cartao.acidente { border-left: 3px solid var(--acidente); }
+.cartao.obras    { border-left: 3px solid var(--obras); }
 
 .cartao-topo {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
 }
-.rodovia-nome { font-size: 15px; font-weight: bold; }
+.rodovia-nome { font-size: 15px; font-weight: 600; }
+
 
 .etiqueta {
   flex-shrink: 0;
   white-space: nowrap;
   font-size: 11px;
-  font-weight: bold;
-  padding: 3px 8px;
-  border-radius: 999px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--suave);
 }
-.etiqueta-arteris {          /* amarelo */
-  background: rgba(250, 204, 21, 0.15);
-  color: #fde047;
-  border: 1px solid rgba(250, 204, 21, 0.35);
-}
-.etiqueta-motiva {           /* roxo */
-  background: rgba(168, 85, 247, 0.15);
-  color: #d8b4fe;
-  border: 1px solid rgba(168, 85, 247, 0.35);
-}
-.etiqueta-ecovias {          /* verde */
-  background: rgba(74, 222, 128, 0.15);
-  color: #86efac;
-  border: 1px solid rgba(74, 222, 128, 0.35);
-}
-.etiqueta-outra {            /* concessionária sem cor definida */
-  background: rgba(148, 163, 184, 0.15);
-  color: #cbd5e1;
-  border: 1px solid rgba(148, 163, 184, 0.35);
-}
+.etiqueta-arteris,
+.etiqueta-motiva,
+.etiqueta-ecovias,
+.etiqueta-outra { color: var(--suave); }
 
-/* ---------- ocorrências dentro do cartão ---------- */
 .ocorrencias {
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 .ocorrencia {
-  padding: 10px 12px;
-  background: var(--item);
-  border: 1px solid #232b38;
-  border-radius: 7px;
+  padding: 8px 0;
+  border-top: 1px solid var(--linha);
   font-size: 13px;
-  line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.ocorrencia.acidente { border-color: var(--acidente); background: rgba(127, 29, 29, 0.45); }
-.ocorrencia.obras    { border-color: var(--obras);    background: rgba(124, 45, 18, 0.45); }
+.ocorrencia.acidente .tipo { color: var(--acidente); }
+.ocorrencia.obras .tipo    { color: var(--obras); }
 
 .tipo {
-  margin: 0 0 4px;
-  font-size: 14px;
-  font-weight: bold;
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 600;
 }
 .sentido {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 2px 7px;
-  background: #232c3a;
-  border-radius: 4px;
+  display: block;
+  margin-bottom: 4px;
   font-size: 12px;
-  color: #e2e8f0;
+  color: var(--suave);
 }
-.desc { margin: 0; color: #f8fafc; }
-.latlong { margin-top: 6px; font-size: 11px; color: var(--suave); }
+.desc { margin: 0; }
+.latlong {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--suave);
+  font-variant-numeric: tabular-nums;
+}
 
 @media (max-width: 600px) {
-  main { padding: 12px; }
-  .caixa { padding: 12px; }
+  main { padding: 16px; }
   .cartao { flex-basis: 100%; }
 }
